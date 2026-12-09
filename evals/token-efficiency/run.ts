@@ -38,7 +38,10 @@ export function buildCases(): Case[] {
   return cases.slice(0, limit);
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w && !["a", "an", "the", "and", "of", "in", "on"].includes(w));
+const numbers = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/)
+  .map((w) => (numbers.includes(w) ? String(numbers.indexOf(w)) : w))
+  .filter((w) => w && !["a", "an", "the", "and", "of", "in", "on"].includes(w));
 export function f1(pred: string, gold: string): number {
   const p = norm(pred), g = norm(gold);
   if (!p.length || !g.length) return 0;
@@ -78,6 +81,14 @@ async function runArm(arm: string, model: Model, c: Case) {
 }
 
 async function main() {
+  if (args.regrade) {
+    for (const dir of String(args.regrade).split(",")) {
+      const file = join(dir, "results.jsonl");
+      const rows = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+      writeFileSync(file, rows.map((r) => { const score = f1(r.answer, r.gold); return JSON.stringify({ ...r, f1: score, pass: score >= 0.5 }); }).join("\n") + "\n");
+    }
+    return;
+  }
   if (args.dry) { const c = buildCases(); console.log(c.length, c.filter((x) => x.split === "train").length, c.filter((x) => x.split === "test").length, c[0].question, "|", c[0].answer, c[0].sessions.join("").length); return; }
   const apiKey = readFileSync(`${process.env.HOME}/.cache/stateweave-secrets/anthropic.key`, "utf8").trim();
   const model = new AnthropicModel({ apiKey, model: MODEL, maxTokens: 1024, temperature: undefined });

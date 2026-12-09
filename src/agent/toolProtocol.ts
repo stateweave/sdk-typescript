@@ -109,6 +109,7 @@ export function agentSystemPrompt(systemPrompt: string, tools: Tool[], nodeTypes
     allowDynamicNodeTypes ? "You may create a concise lowercase custom semantic type when none of the configured types fits." : "Use only the configured semantic node types.",
     tools.length ? "For one tool action, return exactly TOOL_CALL followed by one JSON object: {\"name\":\"tool_name\",\"args\":{...},\"state\":[...]}. Keep each write_file content value under 2,500 characters and build longer artifacts through multiple write/edit calls so the JSON envelope cannot be truncated." : "Do not return TOOL_CALL because no tools are available.",
     "Finish with either FINAL: followed by a concise human answer, or FINAL followed by one JSON object: {\"answer\":\"concise human answer\",\"state\":[...]}. State entries are optional and are never shown as the human answer.",
+    "When the request asks for a short answer, give only the answer: no explanation, hedging, or attribution.",
     tools.length ? "Never claim a file changed unless a write_file or edit_file result confirms it. Prefer read_file before edit_file. bash_command is read-only and allowlisted." : "Do not claim external actions occurred.",
     "Available tools:",
     ...(tools.length ? tools.map((tool) => `- ${tool.name}: ${tool.description}`) : ["- none"])
