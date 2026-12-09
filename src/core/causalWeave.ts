@@ -395,7 +395,7 @@ function renderMolecularWeave(
     `frontier: ${[...frontier].map(shortId).join(", ") || "(empty)"}`,
     "",
     "<CURRENT_TASK>",
-    truncate(currentGoal, 8_000),
+    truncate(currentGoal, CURRENT_TASK_LIMIT),
     "</CURRENT_TASK>",
     "",
     "<SESSION_MAP>",
@@ -462,8 +462,10 @@ function renderMolecularWeave(
   return lines.join("\n").trim();
 }
 
+const CURRENT_TASK_LIMIT = 8_000;
+
 function currentTaskNode(node: CausalWeaveNode, frontier: Set<string>, currentGoal: string): boolean {
-  return node.kind === "goal" && frontier.has(node.id) && payloadText(node.payload).trim() === currentGoal.trim();
+  return node.kind === "goal" && frontier.has(node.id) && currentGoal.length <= CURRENT_TASK_LIMIT && payloadText(node.payload).trim() === currentGoal.trim();
 }
 
 function renderCompiledWeave(
@@ -482,7 +484,7 @@ function renderCompiledWeave(
     `frontier: ${[...frontier].map(shortId).join(", ") || "(empty)"}`,
     "",
     "<CURRENT_TASK>",
-    truncate(currentGoal, 8_000),
+    truncate(currentGoal, CURRENT_TASK_LIMIT),
     "</CURRENT_TASK>",
     "",
     truncate(digest, compact ? Math.min(payloadLimit, 3_500) : 12_000),

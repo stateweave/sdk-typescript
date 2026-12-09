@@ -131,6 +131,20 @@ describe("Causal Weave", () => {
     expect(byId.get(secondAnswer.id)?.data?.moleculeLabel).toBe("Second objective");
   });
 
+  it("sends a short current task once and a long one in full", async () => {
+    const shortTask = "Summarize the unique marker QX17 for later.";
+    const longTask = `Keep every line. ${"filler line\n".repeat(900)}TAIL_MARKER_9`;
+    const model = new SequenceModel(["FINAL: ok", "FINAL: ok"]);
+    const agent = new Agent({ model, tools: [], enforceCompletionEvidence: false });
+    await agent.run(shortTask);
+    await agent.run(longTask);
+
+    const focus = (prompt: string) => prompt.slice(prompt.indexOf("<FOCUS>"), prompt.indexOf("</FOCUS>"));
+    expect(focus(model.prompts[0])).not.toContain("QX17");
+    expect(focus(model.prompts[0])).toContain("(text shown in CURRENT_TASK)");
+    expect(focus(model.prompts[1])).toContain("TAIL_MARKER_9");
+  });
+
   it("runs the public Agent with an opt-in molecular context mode", async () => {
     const model = new SequenceModel(["FINAL: molecular mode complete"]);
     const agent = new Agent({ model, tools: [], contextMode: "molecular", projectionMaxNodes: 24, enforceCompletionEvidence: false });
