@@ -18,8 +18,9 @@ async function hillclimbRuns() {
   const runs = [];
   for (const name of names.filter((n) => n.endsWith(".json")).sort()) {
     const file = path.join(runsDir, name);
-    if ((await stat(file)).size > maxRunBytes) continue;
     try {
+      const info = await stat(file);
+      if (!info.isFile() || info.size > maxRunBytes) continue;
       runs.push(JSON.parse(await readFile(file, "utf8")));
     } catch {
       console.error(`Skipping unreadable Hill Climb run ${name}`);
