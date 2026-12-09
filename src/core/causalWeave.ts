@@ -377,7 +377,6 @@ function renderMolecularWeave(
   payloadLimit?: number,
   sourceViews: ReadonlyMap<string, string> = new Map()
 ): string {
-  const visible = new Set(nodes.map((node) => node.id));
   const clusterByNode = new Map<string, CausalProjection["bigBrainClusters"][number]>();
   for (const cluster of overview.bigBrainClusters) for (const nodeId of cluster.nodeIds) clusterByNode.set(nodeId, cluster);
   const expanded = new Set(nodes.map((node) => clusterByNode.get(node.id)?.id).filter((id): id is string => Boolean(id)));
