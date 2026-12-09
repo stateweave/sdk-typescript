@@ -7,10 +7,10 @@ import { NaiveBaselineAgent } from "../../src/evals/naiveBaseline.js";
 
 const MODEL = "claude-haiku-5-5";
 const PRICE = { input: 0.1 / 1e6, output: 0.5 / 1e6 };
-const SESSIONS = 6;
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")));
+const SESSIONS = Number(args.sessions ?? 19);
 const dataDir = args.data ?? `${process.env.HOME}/.cache/stateweave-lab-data`;
-const outDir = args.out ?? ".claude/hillclimb/token-efficiency/baseline";
+const outDir = args.out ?? `.claude/hillclimb/token-efficiency/baseline-s${SESSIONS}`;
 const limit = Number(args.limit ?? 30);
 const concurrency = Number(args.concurrency ?? 4);
 const arms = (args.arms ?? "stateweave,messages").split(",");
@@ -23,13 +23,14 @@ export function buildCases(): Case[] {
   const cases: Case[] = [];
   convs.forEach((c, ci) => {
     const conv = c.conversation;
-    const sessions = Array.from({ length: SESSIONS }, (_, i) => {
-      const turns = (conv[`session_${i + 1}`] ?? []) as Turn[];
+    const sessions = Array.from({ length: SESSIONS }, (_, i) => i + 1).filter((n) => conv[`session_${n}`]?.length).map((n) => {
+      const turns = conv[`session_${n}`] as Turn[];
+      const i = n - 1;
       return `Session ${i + 1} (${conv[`session_${i + 1}_date_time`]}):\n${turns.map((t) => `${t.speaker}: ${t.text}`).join("\n")}`;
     });
     const qs = (c.qa as any[]).filter((q) => [1, 2, 4].includes(q.category) && q.answer !== undefined
       && q.evidence?.length && q.evidence.every((e: string) => Number(/^D(\d+):/.exec(e)?.[1]) <= SESSIONS));
-    qs.slice(0, 3).forEach((q, qi) => {
+    [0, 1, 2].map((k) => qs[Math.floor((k * qs.length) / 3)]).filter(Boolean).forEach((q, qi) => {
       const split = ci < 6 ? "train" : ci < 8 ? "validation" : "test";
       cases.push({ id: `${c.sample_id}-q${qi}`, split, sessions, question: q.question, answer: String(q.answer) });
     });
