@@ -8,5 +8,5 @@
     "types": ["node"]
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/demo.ts", "tests", "docs", "dist", "node_modules"]
+  "exclude": ["tests", "docs", "dist", "node_modules"]
 }
