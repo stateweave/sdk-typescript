@@ -12,7 +12,7 @@
 - [ ] Tool interface/runtime
 - [ ] Model adapter/runtime
 - [ ] Traces/observability
-- [ ] CLI/demo
+- [ ] CLI
 - [ ] Docs only
 
 ## Testing
