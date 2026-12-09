@@ -104,7 +104,6 @@ Useful commands:
 ```bash
 pnpm typecheck
 pnpm test
-pnpm eval
 pnpm build
 ```
 

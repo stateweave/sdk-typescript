@@ -17,4 +17,4 @@ If you are evaluating the SDK locally, rotate any API key that was accidentally 
 - `.env` and `.env.*` are ignored by git.
 - `.env.example` contains placeholders only.
 - Runtime trace JSON is ignored by git.
-- The package entrypoint does not load `.env`; only CLI/demo commands load dotenv for local convenience.
+- The package entrypoint does not load `.env`; only the CLI loads dotenv for local convenience.

@@ -41,8 +41,4 @@ The browser projects the same topic and leaf hierarchy over the complete consume
 
 The model context and browser focus use the same deterministic hierarchy and node target. During a live run the graph receives the latest compiled read-set as its preferred focus; restored sessions deterministically reconstruct focus from the current goal, frontier, projection, and timeline.
 
-## Lab surface
-
-The development lab keeps the product question visible: can graph memory outlast appended messages without context bloat? Every session runs StateWeave and traditional messages in parallel. The two arm controls show each latest final-call context, while the evidence pane exposes only Graph, Context, Files, and Tools. Sessions, long-run playback, settings, import/export, and historical experiments remain available through compact disclosures instead of occupying the workspace. On narrow screens, Chat and Memory are separate explicit panes.
-
 The canonical graph is never compacted. A future persisted summary layer may add versioned summaries with explicit coverage IDs, but those summaries must remain derived evidence and must be rebuilt when covered source nodes change.

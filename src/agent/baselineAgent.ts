@@ -96,8 +96,6 @@ export class TraditionalMessagesAgent {
   }
 }
 
-export class BaselineAgent extends TraditionalMessagesAgent {}
-
 function serializeMessages(messages: TraditionalMessage[]): string {
   return messages.map((message) => `${message.role.toUpperCase()}: ${message.content}`).join("\n\n");
 }
