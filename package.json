@@ -20,8 +20,6 @@
     "dist",
     "!dist/evals/**",
     "!dist/web/**",
-    "!dist/agent/graphFrameAgent.*",
-    "!dist/agent/stateweaveRunner.*",
     "README.md",
     "LICENSE"
   ],
