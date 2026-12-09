@@ -462,6 +462,10 @@ function renderMolecularWeave(
   return lines.join("\n").trim();
 }
 
+function currentTaskNode(node: CausalWeaveNode, frontier: Set<string>, currentGoal: string): boolean {
+  return node.kind === "goal" && frontier.has(node.id) && payloadText(node.payload).trim() === currentGoal.trim();
+}
+
 function renderCompiledWeave(
   nodes: CausalWeaveNode[],
   frontier: Set<string>,
@@ -503,7 +507,7 @@ function renderCompiledWeave(
     lines.push(
       `node ${shortId(node.id)} [${node.kind}]${frontier.has(node.id) ? " HEAD" : ""}`,
       `parents: ${node.parents.map(shortId).join(", ") || "(root)"}`,
-      truncate(sourceViews.get(node.id) ?? payloadText(node.payload), nodeLimit),
+      currentTaskNode(node, frontier, currentGoal) ? "(text shown in CURRENT_TASK)" : truncate(sourceViews.get(node.id) ?? payloadText(node.payload), nodeLimit),
       ""
     );
   }
