@@ -183,7 +183,3 @@ function normalizeNodeTypes(values: string[]): string[] {
 function unique(values: string[]): string[] {
   return [...new Set(values)];
 }
-
-function edgeId(from: string, type: string, to: string): string {
-  return `edge_${from}_${type}_${to}`.replace(/[^a-zA-Z0-9_]/g, "_");
-}

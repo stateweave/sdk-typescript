@@ -89,7 +89,7 @@ const agent = new Agent({
 - `maxPromptTokens` is the hard model-input ceiling and must be at least 256.
 - `projectionTargetTokens` is the preferred bounded working context. Mandatory state may exceed the target but never the hard ceiling. If mandatory state cannot fit, the provider is not called. The SDK uses a conservative character-based token estimate rather than pretending to know every provider tokenizer.
 - `projectionMaxNodes` caps detailed source nodes in one compiled view, including recalled sources. It defaults to 48.
-- `contextMode: "molecular"` keeps the immutable causal graph unchanged but compiles deterministic outer-map molecules, expanded source atoms, and cross-molecule ports. The default remains `"causal"`; the development lab opts into molecular mode with a 16-node optional-detail target.
+- `contextMode: "molecular"` keeps the immutable causal graph unchanged but compiles deterministic outer-map molecules, expanded source atoms, and cross-molecule ports. The default remains `"causal"`.
 - `enforceCompletionEvidence` rejects unsupported coding-task finals when required inspection, mutation, checks, restart, or smoke evidence is absent.
 
 ### Native source recall
@@ -99,12 +99,6 @@ Native recall searches current source versions, deterministically ranks up to 64
 `metadata.recall` and streamed `progress.recall` report lexical selection, source limits, latency, and actually visible windows; active lexical recall has status `lexical`. Main-model usage remains separate. Selection is prepared once per turn; newly observed tool evidence keeps its normal priority, and superseded source windows cannot reappear as current evidence. Under the same budgets, the immediately preceding request/answer and up to four direct current-goal parents retain ordinary views ahead of recalled history: a weak shortlist must not suppress a fresh correction or excerpt it away. No graph watcher or world-truth validator is implied.
 
 The provider-agnostic `focusReranker` hook remains available for custom integrations. Historical `focus`/ranking diagnostics and separate usage accounting remain readable in stored traces and sessions; removing a bundled ranking provider does not erase previously recorded overhead.
-
-### Migration from Jev-backed recall
-
-Remove the `jev` option from `new Agent(...)` and remove imports of `JevConfiguration`, `JevSetupError`, and `createJevFocusReranker`; those options and exports are no longer available. The SDK no longer reads `TYPESAFE_API_KEY`, and the lab no longer accepts a `jevFocus` setting. Built-in deterministic lexical recall requires no replacement adapter or recall key. The generic `focusReranker` hook and its provider-agnostic types remain available for custom integrations.
-
-Previously stored Jev focus diagnostics and usage labels remain readable as historical accounting; they are not renamed or erased. This migration makes no answer-quality, latency, cost, or other performance claim for the new runtime.
 
 ### Historical evaluation evidence
 
@@ -255,7 +249,7 @@ Included adapters:
 
 StateWeave keeps provider adapters thin. Provider APIs still receive a linear token sequence because current transformers require one; that sequence is a temporary compilation of graph state, not stored chat history.
 
-## CLI and lab
+## CLI
 
 ```bash
 pnpm cli
@@ -271,8 +265,6 @@ Useful commands:
 /compare  compare with a traditional transcript
 /reset    clear agent state
 ```
-
-The internal development lab is separate from the public SDK and is not a public demo. The historical benchmark and frozen evaluation harnesses remain isolated internal evidence; they are not alternative public agent classes.
 
 ## Low-level graph utilities
 
