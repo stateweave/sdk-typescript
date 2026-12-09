@@ -277,7 +277,7 @@ pnpm test
 pnpm typecheck
 pnpm build
 pnpm web:check
-pnpm web:build
+pnpm web:build   # /lab: Data + Hill Climb pages
 ```
 
 StateWeave has no LangChain/LangGraph dependency, provider SDK dependency, or graph database dependency.
